@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "scope": "exploratory_only_no_submission",
+  "verified_at": null,
+  "valid_until": null,
+  "source": "REPLACE_WITH_VERIFIED_SOURCE",
+  "bindings": {
+    "daily_return": {
+      "expression": "",
+      "fields": [],
+      "source": "",
+      "description": "Model-visible description: what the role measures and what it does NOT mean. Never put platform field IDs here.",
+      "cluster": "pv"
+    },
+    "activity_rank": {
+      "expression": "",
+      "fields": [],
+      "source": ""
+    },
+    "cashflow_strength": {
+      "expression": "",
+      "fields": [],
+      "source": ""
+    },
+    "market_cap_rank": {
+      "expression": "",
+      "fields": [],
+      "source": ""
+    },
+    "price_vwap_gap": {
+      "expression": "",
+      "fields": [],
+      "source": ""
+    }
+  },
+  "evidence_files": [],
+  "settings": {},
+  "limits": "Only exploratory screens. No automatic submission. Register more roles with `wq policy add-role`; setting_variants are preregistered per cycle (max 3, decay/neutralization/truncation only). Conditions are evaluated on the base result; mutually exclusive turnover tiers with a min_sharpe gate rescue near-miss candidates without letting the model tune decay itself.",
+  "setting_variants": [
+    {
+      "label": "decay2",
+      "decay": 2,
+      "when": {
+        "min_turnover": 0.125,
+        "max_turnover": 0.2999,
+        "min_sharpe": 1.25
+      }
+    },
+    {
+      "label": "decay8",
+      "decay": 8,
+      "when": {
+        "min_turnover": 0.3,
+        "max_turnover": 0.3999,
+        "min_sharpe": 1.25
+      }
+    },
+    {
+      "label": "decay16",
+      "decay": 16,
+      "when": {
+        "min_turnover": 0.4,
+        "min_sharpe": 1.25
+      }
+    }
+  ]
+}
